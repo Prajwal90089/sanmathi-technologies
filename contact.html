@@ -110,33 +110,43 @@
         </div>
       </div>
 
-      <form class="contact-form">
+      <form class="contact-form" novalidate>
         <div class="form-row">
-          <div>
+          <div class="field">
             <label for="name">Your Name*</label>
-            <input id="name" type="text" placeholder="Full name" required>
+            <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" maxlength="80" required>
+            <small class="field-error" data-for="name"></small>
           </div>
-          <div>
+          <div class="field">
             <label for="phone">Your Phone*</label>
-            <input id="phone" type="tel" placeholder="+91" required>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" maxlength="20" required>
+            <small class="field-error" data-for="phone"></small>
           </div>
         </div>
         <div class="form-row">
-          <div>
+          <div class="field">
             <label for="email">Your Email*</label>
-            <input id="email" type="email" placeholder="you@company.com" required>
+            <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="120" required>
+            <small class="field-error" data-for="email"></small>
           </div>
-          <div>
+          <div class="field">
             <label for="subject">Subject*</label>
-            <input id="subject" type="text" placeholder="Project enquiry" required>
+            <input id="subject" name="subject" type="text" placeholder="Project enquiry" maxlength="150" required>
+            <small class="field-error" data-for="subject"></small>
           </div>
         </div>
-        <div>
+        <div class="field">
           <label for="message">Message*</label>
-          <textarea id="message" placeholder="Tell us a bit about your project..." required></textarea>
+          <textarea id="message" name="message" placeholder="Tell us a bit about your project..." maxlength="5000" required></textarea>
+          <small class="field-error" data-for="message"></small>
         </div>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-        <p class="form-note">Submitting opens your email client addressed to devopsnew63@gmail.com. Connect this form to a service like Formspree for direct delivery.</p>
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Leave this empty</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary"><span class="btn-label">Send Enquiry</span> <span class="arr">&rarr;</span></button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <p class="form-note">Your message goes straight to our team, and we&rsquo;ll email you a copy. We reply within one business day.</p>
       </form>
     </div>
   </section>

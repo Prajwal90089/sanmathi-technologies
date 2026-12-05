@@ -1,0 +1,9 @@
+{
+  "name": "sanmathi-technologies",
+  "private": true,
+  "description": "Sanmathi Technologies website with a contact form email function",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "nodemailer": "^10.6.3"
+  }
+}
