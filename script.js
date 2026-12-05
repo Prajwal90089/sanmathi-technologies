@@ -76,19 +76,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { threshold: 0.4 }).observe(st);
   });
 
-  // Phone action bar: appears after the first screen, hides while the menu is open
-  var bar = document.querySelector('.mobile-cta');
-  if (bar) {
-    var updateBar = function () {
-      var menuOpen = panel && panel.classList.contains('open');
-      var nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 40;
-      bar.classList.toggle('show', window.scrollY > 320 && !menuOpen && !nearBottom);
-    };
-    updateBar();
-    window.addEventListener('scroll', updateBar, { passive: true });
-    if (toggle) toggle.addEventListener('click', updateBar);
-  }
-
   // Contact form: check the fields, then send them to /api/contact
   var form = document.querySelector('.contact-form');
   if (form) {

@@ -134,6 +134,8 @@ function button(href, label, dark) {
   return `<a href="${href}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:${bg};color:${fg};font-size:14px;font-weight:600;text-decoration:none;margin:0 6px 8px 0;">${label}</a>`;
 }
 
+const SOURCES = { chat: 'Website chat (Ask Chinnu)', form: 'Contact form' };
+
 function enquiryEmail(d, meta) {
   const tel = d.phone.replace(/[^\d+]/g, '');
   const replySubject = encodeURIComponent(`Re: ${d.subject}`);
@@ -145,6 +147,7 @@ function enquiryEmail(d, meta) {
         ${fieldRow('Email', `<a href="mailto:${esc(d.email)}" style="color:#1677f2;text-decoration:none;">${esc(d.email)}</a>`)}
         ${fieldRow('Subject', esc(d.subject))}
         ${fieldRow('Received', esc(meta.time))}
+        ${fieldRow('Via', esc(meta.via))}
       </table>
     </td></tr>
     ${messageBlock(d.message)}
@@ -157,7 +160,7 @@ function enquiryEmail(d, meta) {
     siteUrl: meta.siteUrl,
     preheader: `${d.name}: ${d.message.slice(0, 90)}`,
     title: 'New website enquiry',
-    intro: `<b>${esc(d.name)}</b> sent a message through the contact form on the ${COMPANY} website.`,
+    intro: `<b>${esc(d.name)}</b> sent an enquiry through the ${meta.source === 'chat' ? 'Ask Chinnu chat' : 'contact form'} on the ${COMPANY} website.`,
     body,
   });
   const text = [
@@ -168,6 +171,7 @@ function enquiryEmail(d, meta) {
     `Email:    ${d.email}`,
     `Subject:  ${d.subject}`,
     `Received: ${meta.time}`,
+    `Via:      ${meta.via}`,
     '',
     'Message:',
     d.message,
@@ -266,7 +270,8 @@ async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Email is not set up on the server yet. Please call us on ' + PHONE + '.' });
   }
 
-  const meta = { time: istTime(), siteUrl: siteUrlFrom(req) };
+  const source = body.source === 'chat' ? 'chat' : 'form';
+  const meta = { time: istTime(), siteUrl: siteUrlFrom(req), source, via: SOURCES[source] };
   const from = `"${COMPANY}" <${process.env.GMAIL_USER}>`;
   const to = process.env.CONTACT_TO || DEFAULT_TO;
   const mail = getTransporter();
