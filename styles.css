@@ -566,48 +566,7 @@ p { color: var(--ink-2); }
 .site-footer li span { color: var(--ink-2); }
 .site-footer li a:hover { color: var(--blue); }
 
-/* giant 3D wordmark */
-.wordmark {
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  text-align: center;
-  padding: 34px 0 54px;
-  overflow: hidden;
-  user-select: none;
-}
-.wordmark span {
-  position: relative; display: inline-block; isolation: isolate;
-  font-family: var(--f-display);
-  font-size: clamp(72px, 17vw, 250px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  text-transform: uppercase;
-  color: transparent;
-}
-.wordmark span::before,
-.wordmark span::after {
-  content: attr(data-text);
-  position: absolute; left: 0; top: 0;
-}
-/* extruded depth */
-.wordmark span::before {
-  z-index: -1;
-  color: #0c2343;
-  text-shadow:
-    1px 1px 0 #10305a, 2px 2px 0 #12376a, 3px 3px 0 #153f78, 4px 4px 0 #174686,
-    5px 5px 0 #194d93, 6px 6px 0 #1a53a0, 7px 7px 0 #1b58aa, 8px 8px 0 #1c5db4,
-    9px 9px 0 #133a73, 10px 10px 0 #0c2343,
-    14px 18px 30px rgba(12, 35, 67, .35);
-}
-/* front face */
-.wordmark span::after {
-  z-index: 1;
-  background: linear-gradient(100deg, #8a93a3 0%, #b5bdc9 30%, #5f6878 55%, #1677f2 85%, #19b2ff 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-}
-.foot-bottom { display: flex; align-items: center; gap: 22px; padding: 30px 0 40px; }
+.foot-bottom { display: flex; align-items: center; gap: 22px; padding: 30px 0 40px; border-top: 1px solid var(--line); }
 .foot-logo { width: 96px; height: auto; }
 .foot-bottom p { font-size: 13px; color: var(--faint); line-height: 1.7; }
 .to-top {
