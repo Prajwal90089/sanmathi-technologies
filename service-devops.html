@@ -25,11 +25,12 @@
       <div class="nav-item-dropdown">
         <a href="services.html" class="drop-trigger active">Services<span class="caret"></span></a>
         <div class="dropdown-panel">
+          <a href="service-devops.html" class="current"><b>DevOps <em class="badge">Featured</em></b><span>CI/CD, automation &amp; releases</span></a>
+          <a href="service-data-engineering.html"><b>Data Engineering <em class="badge">Featured</em></b><span>Pipelines, business &amp; AI-ready datasets</span></a>
           <a href="service-web-development.html"><b>Web Development</b><span>Responsive sites &amp; web apps</span></a>
           <a href="service-software-development.html"><b>Software Development</b><span>Custom &amp; enterprise applications</span></a>
-          <a href="service-devops.html" class="current"><b>DevOps</b><span>CI/CD, automation &amp; releases</span></a>
-          <a href="service-uiux-design.html"><b>UI/UX Design</b><span>Interfaces people can actually use</span></a>
           <a href="service-cloud-computing.html"><b>Cloud Computing</b><span>Migration &amp; cost-optimised infra</span></a>
+          <a href="service-uiux-design.html"><b>UI/UX Design</b><span>Interfaces people can actually use</span></a>
           <a href="service-qa-testing.html"><b>QA Testing</b><span>Manual &amp; automated testing</span></a>
           <a href="service-data-analytics.html"><b>Data Analytics</b><span>Pipelines &amp; dashboards</span></a>
           <a class="view-all" href="services.html"><b>View all services</b><span>&rarr;</span></a>
@@ -49,11 +50,12 @@
     <a href="about.html">About</a>
     <a href="services.html">Services</a>
     <div class="mobile-sublist">
+      <a href="service-devops.html">DevOps</a>
+      <a href="service-data-engineering.html">Data Engineering</a>
       <a href="service-web-development.html">Web Development</a>
       <a href="service-software-development.html">Software Development</a>
-      <a href="service-devops.html">DevOps</a>
-      <a href="service-uiux-design.html">UI/UX Design</a>
       <a href="service-cloud-computing.html">Cloud Computing</a>
+      <a href="service-uiux-design.html">UI/UX Design</a>
       <a href="service-qa-testing.html">QA Testing</a>
       <a href="service-data-analytics.html">Data Analytics</a>
     </div>
@@ -67,7 +69,7 @@
   <section class="page-hero">
     <div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / DevOps</div>
-      <div class="eyebrow">Service / DevOps</div>
+      <div class="eyebrow">Service / DevOps <em class="badge">Featured</em></div>
       <h1>Ship faster, with fewer surprises in production.</h1>
       <p class="lede">CI/CD pipelines, infrastructure automation and release management that make deployments routine instead of risky.</p>
     </div>
@@ -98,6 +100,20 @@
     </div>
   </section>
 
+  <section class="divider-top">
+    <div class="wrap">
+      <div class="eyebrow blue">How we set it up</div>
+      <h2 class="big-two">From commit to production, automated.<br><span class="muted">Every stage tested, every release traceable.</span></h2>
+      <div class="pipeline">
+        <div class="pipe-step"><span class="pipe-n">01</span><h4>Commit</h4><p>Branching strategy, code review rules and protected branches agreed with your team.</p></div>
+        <div class="pipe-step"><span class="pipe-n">02</span><h4>Build &amp; test</h4><p>Automated builds, unit and integration tests, and security scans on every change.</p></div>
+        <div class="pipe-step"><span class="pipe-n">03</span><h4>Package</h4><p>Versioned Docker images and artifacts, stored in your own registry.</p></div>
+        <div class="pipe-step"><span class="pipe-n">04</span><h4>Deploy</h4><p>Infrastructure as code and repeatable releases to staging and production, with one-click rollback.</p></div>
+        <div class="pipe-step"><span class="pipe-n">05</span><h4>Monitor</h4><p>Logs, metrics, dashboards and alerts so problems are caught before customers notice.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt divider-top divider-bottom">
     <div class="wrap">
       <div class="section-head" style="margin-bottom:30px;">
@@ -110,6 +126,12 @@
         <span class="tag">Infrastructure as Code</span>
         <span class="tag">Monitoring & Alerting</span>
         <span class="tag">Release Automation</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">GitHub Actions / GitLab CI / Jenkins</span>
+        <span class="tag">AWS / Azure / Google Cloud</span>
+        <span class="tag">DevSecOps</span>
+        <span class="tag">Observability</span>
+        <span class="tag">Data &amp; ML pipeline ops</span>
       </div>
     </div>
   </section>
@@ -123,12 +145,13 @@
     </div>
     <div class="wrap" style="margin-top:36px;">
       <div class="services-grid">
-        <a class="service-card service-link" href="service-web-development.html"><span class="idx mono">01</span><h4>Web Development</h4><span class="view-more mono">View details →</span></a>
-        <a class="service-card service-link" href="service-software-development.html"><span class="idx mono">02</span><h4>Software Development</h4><span class="view-more mono">View details →</span></a>
-        <a class="service-card service-link" href="service-uiux-design.html"><span class="idx mono">04</span><h4>UI/UX Design</h4><span class="view-more mono">View details →</span></a>
-        <a class="service-card service-link" href="service-cloud-computing.html"><span class="idx mono">05</span><h4>Cloud Computing</h4><span class="view-more mono">View details →</span></a>
-        <a class="service-card service-link" href="service-qa-testing.html"><span class="idx mono">06</span><h4>QA Testing</h4><span class="view-more mono">View details →</span></a>
-        <a class="service-card service-link" href="service-data-analytics.html"><span class="idx mono">07</span><h4>Data Analytics</h4><span class="view-more mono">View details →</span></a>
+        <a class="service-card service-link featured" href="service-data-engineering.html"><span class="idx mono">02</span><h4>Data Engineering</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-web-development.html"><span class="idx mono">03</span><h4>Web Development</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-software-development.html"><span class="idx mono">04</span><h4>Software Development</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-cloud-computing.html"><span class="idx mono">05</span><h4>Cloud Computing</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-uiux-design.html"><span class="idx mono">06</span><h4>UI/UX Design</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-qa-testing.html"><span class="idx mono">07</span><h4>QA Testing</h4><span class="view-more mono">View details &rarr;</span></a>
+        <a class="service-card service-link" href="service-data-analytics.html"><span class="idx mono">08</span><h4>Data Analytics</h4><span class="view-more mono">View details &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -164,11 +187,12 @@
       <div>
         <h5>Services</h5>
         <ul>
+          <li><a href="service-devops.html">DevOps</a></li>
+          <li><a href="service-data-engineering.html">Data Engineering</a></li>
           <li><a href="service-web-development.html">Web Development</a></li>
           <li><a href="service-software-development.html">Software Development</a></li>
-          <li><a href="service-devops.html">DevOps</a></li>
-          <li><a href="service-uiux-design.html">UI/UX Design</a></li>
           <li><a href="service-cloud-computing.html">Cloud Computing</a></li>
+          <li><a href="service-uiux-design.html">UI/UX Design</a></li>
           <li><a href="service-qa-testing.html">QA Testing</a></li>
           <li><a href="service-data-analytics.html">Data Analytics</a></li>
         </ul>

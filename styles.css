@@ -659,3 +659,124 @@ p { color: var(--ink-2); }
 .form-status.success { background: #ecfdf3; border: 1px solid #abefc6; color: #067647; }
 .form-status.error { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; }
 .form-status a { text-decoration: underline; }
+
+/* ---------- Featured: DevOps + Data Engineering ---------- */
+.badge {
+  display: inline-block; vertical-align: middle;
+  margin-left: 8px; padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(22, 119, 242, .1); color: var(--blue);
+  font-family: var(--f-body); font-style: normal;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  line-height: 1.6;
+}
+.idx .badge { margin-left: 6px; }
+.svc-more { margin-top: 18px; font-size: 15px; }
+
+.expertise { padding-top: 90px; }
+.spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+.section-head + .spot-grid { margin-top: 0; }
+.spot-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 36px 34px 34px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  transition: transform .25s, box-shadow .25s;
+}
+a.spot-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.spot-card h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; }
+.spot-card > p { font-size: 15.5px; line-height: 1.6; }
+.spot-label { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.spot-link { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: var(--blue); }
+.spot-card.dark {
+  background: radial-gradient(120% 80% at 100% 0%, rgba(25, 178, 255, .22), transparent 55%), #0b1424;
+  border-color: #0b1424;
+  color: #e7ecf5;
+}
+.spot-card.dark h3 { color: #fff; }
+.spot-card.dark > p { color: #a9b4c7; }
+.spot-card.dark .spot-label, .spot-card.dark .spot-link { color: #6cc8ff; }
+
+.check-list { display: grid; gap: 9px; margin: 4px 0 6px; }
+.check-list li { position: relative; padding-left: 28px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.check-list li::before {
+  content: ""; position: absolute; left: 0; top: 2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(22, 119, 242, .12)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231677f2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.spot-card.dark .check-list li { color: #c9d2e0; }
+.spot-card.dark .check-list li::before { background-color: rgba(108, 200, 255, .16); }
+
+/* small stage flow inside cards */
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.flow span {
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-soft);
+  font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+}
+.flow span.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.flow i { width: 14px; height: 1.5px; background: var(--line-2); }
+.spot-card.dark .flow span { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); color: #c9d2e0; }
+.spot-card.dark .flow span.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.spot-card.dark .flow i { background: rgba(255, 255, 255, .2); }
+
+/* dataset band on the home page */
+.dataset-band {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: center;
+  margin-top: 16px; padding: 40px;
+  border-radius: var(--r-lg);
+  background: var(--grad);
+  color: #fff;
+}
+.dataset-band h3 { color: #fff; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; margin-bottom: 12px; }
+.dataset-band p { color: rgba(255, 255, 255, .82); font-size: 15px; }
+.dataset-band .eyebrow.light { color: rgba(255, 255, 255, .75); }
+.db-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.db-card {
+  display: grid; gap: 8px; align-content: start;
+  padding: 20px 18px; border-radius: 14px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(6px);
+}
+.db-card b { font-family: var(--f-display); font-size: 18px; font-weight: 600; }
+.db-card span { font-size: 13.5px; line-height: 1.55; color: rgba(255, 255, 255, .85); }
+
+/* stage pipeline (service pages) */
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 52px; counter-reset: pipe; }
+.pipe-step {
+  position: relative;
+  padding: 24px 20px 26px;
+  background: var(--card);
+  border-radius: var(--r-md);
+  border-top: 3px solid var(--blue);
+}
+.pipe-step:not(:last-child)::after {
+  content: ""; position: absolute; top: 34px; right: -13px; z-index: 1;
+  width: 14px; height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231677f2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pipe-n { font-family: var(--f-mono); font-size: 12px; color: var(--blue); letter-spacing: .1em; }
+.pipe-step h4 { margin: 14px 0 8px; font-size: 18px; }
+.pipe-step p { font-size: 14px; line-height: 1.55; }
+
+/* featured cells in service grids */
+.svc-cell.featured, .service-card.featured { background: var(--white); }
+.svc-cell.featured .svc-icon { color: var(--blue); }
+.svc-cell.featured:hover, .service-card.featured:hover { background: var(--white); box-shadow: inset 0 0 0 1px var(--blue); }
+
+@media (max-width: 1020px) {
+  .spot-grid { grid-template-columns: 1fr; }
+  .dataset-band { grid-template-columns: 1fr; gap: 24px; }
+  .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .pipe-step::after { display: none; }
+}
+@media (max-width: 720px) {
+  .db-cards, .pipeline { grid-template-columns: 1fr; }
+  .spot-card { padding: 28px 22px; }
+  .dataset-band { padding: 28px 22px; }
+}
