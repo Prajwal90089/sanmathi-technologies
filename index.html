@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
 
@@ -78,6 +79,17 @@
           <a href="tel:+916366522729" class="btn btn-ghost"><svg viewBox="0 0 24 24" class="btn-ic"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 63665 22729</a>
         </div>
         <p class="hero-note"><b>Based in Bengaluru, Karnataka.</b><br>Specialists in DevOps and data engineering, plus web, software, cloud, design, QA and analytics. We reply within one business day.</p>
+        <nav class="quick-links" aria-label="Quick links">
+          <div class="ql-head"><span class="eyebrow">Jump to</span></div>
+          <div class="ql-grid">
+          <a class="ql-tile hot" href="service-devops.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><path d="M12 12c-2-2.5-3.5-4-6-4a4 4 0 0 0 0 8c2.5 0 4-1.5 6-4zm0 0c2 2.5 3.5 4 6 4a4 4 0 0 0 0-8c-2.5 0-4 1.5-6 4z"/></svg></span><span class="ql-txt"><b>DevOps</b><small>CI/CD &amp; automation</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ql-tile hot" href="service-data-engineering.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><span class="ql-txt"><b>Data Engineering</b><small>Business &amp; AI datasets</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ql-tile" href="service-web-development.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="ql-txt"><b>Web &amp; Software</b><small>Sites, apps &amp; platforms</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ql-tile" href="service-cloud-computing.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><span class="ql-txt"><b>Cloud</b><small>Migration &amp; infra</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ql-tile" href="careers.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="ql-txt"><b>Careers</b><small>5 open roles</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ql-tile" href="contact.html"><span class="ql-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="ql-txt"><b>Contact us</b><small>Reply in 1 business day</small></span><span class="ql-arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </nav>
       </div>
 
       <!-- Product-style window illustrating an engagement -->
@@ -147,7 +159,7 @@
           <span class="spot-label">01 &middot; DevOps</span>
           <h3>Ship faster, with fewer surprises in production.</h3>
           <p>CI/CD pipelines, infrastructure as code, containers and monitoring that make every release routine.</p>
-          <div class="flow" aria-hidden="true"><span>Commit</span><i></i><span>Build</span><i></i><span>Test</span><i></i><span>Deploy</span><i></i><span class="on">Monitor</span></div>
+          <ol class="stepper" aria-label="DevOps stages"><li><span class="dot"></span><span class="lbl">Commit</span></li><li><span class="dot"></span><span class="lbl">Build</span></li><li><span class="dot"></span><span class="lbl">Test</span></li><li><span class="dot"></span><span class="lbl">Deploy</span></li><li><span class="dot"></span><span class="lbl">Monitor</span></li></ol>
           <ul class="check-list">
             <li>CI/CD with GitHub Actions, GitLab CI or Jenkins</li>
             <li>Docker, Kubernetes and Terraform on AWS, Azure or Google Cloud</li>
@@ -159,7 +171,7 @@
           <span class="spot-label">02 &middot; Data Engineering</span>
           <h3>Business-ready and AI-ready datasets, from our own pipeline.</h3>
           <p>We design the pipeline that collects, cleans and shapes your data, then deliver datasets ready for reporting or for training AI models.</p>
-          <div class="flow" aria-hidden="true"><span>Collect</span><i></i><span>Clean</span><i></i><span>Transform</span><i></i><span>Label</span><i></i><span class="on">Deliver</span></div>
+          <ol class="stepper" aria-label="Data pipeline stages"><li><span class="dot"></span><span class="lbl">Collect</span></li><li><span class="dot"></span><span class="lbl">Clean</span></li><li><span class="dot"></span><span class="lbl">Transform</span></li><li><span class="dot"></span><span class="lbl">Label</span></li><li><span class="dot"></span><span class="lbl">Deliver</span></li></ol>
           <ul class="check-list">
             <li>Batch and real-time ETL / ELT pipelines</li>
             <li>Business-ready datasets for dashboards and decisions</li>
@@ -322,6 +334,10 @@
   </div>
 </footer>
 
+<div class="mobile-cta" aria-label="Quick actions">
+  <a href="tel:+916366522729" class="mc-call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a>
+  <a href="contact.html" class="mc-quote">Get a Quote <span aria-hidden="true">&rarr;</span></a>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

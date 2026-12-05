@@ -18,17 +18,75 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canObserve = 'IntersectionObserver' in window;
+  if (reduceMotion || !canObserve) document.documentElement.classList.add('no-anim');
+
+  // Stagger the cards inside grids so they arrive one after another
+  document.querySelectorAll('.ql-grid, .feature-grid, .process-row, .pipeline, .svc-grid, .quote-grid, .card-grid, .perks-grid, .spot-grid, .db-cards').forEach(function (grid) {
+    grid.classList.add('stagger');
+    Array.prototype.forEach.call(grid.children, function (el, i) {
+      el.classList.add('reveal');
+      el.style.setProperty('--i', i);
+    });
+  });
+
   // Fade sections in as they scroll into view
   var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if (canObserve && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          var el = e.target;
+          el.classList.add('in');
+          io.unobserve(el);
+          setTimeout(function () { el.classList.add('settled'); }, 1300);
+        }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Stage steppers: complete each stage in turn, hold, then repeat while on screen
+  var steppers = document.querySelectorAll('.stepper');
+  steppers.forEach(function (st) {
+    var steps = st.querySelectorAll('li');
+    var n = steps.length, k = 0, timer = null;
+    var render = function () {
+      steps.forEach(function (li, i) {
+        li.classList.toggle('done', i < k);
+        li.classList.toggle('current', i === k && k < n);
+      });
+      st.style.setProperty('--p', Math.min(k, n - 1) / (n - 1));
+    };
+    var tick = function () {
+      k = k >= n ? 0 : k + 1;
+      render();
+      timer = setTimeout(tick, k >= n ? 2400 : (k === 0 ? 500 : 750));
+    };
+    if (reduceMotion || !canObserve) { k = n; render(); return; }
+    render();
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !timer) { timer = setTimeout(tick, 600); }
+        else if (!e.isIntersecting && timer) { clearTimeout(timer); timer = null; }
+      });
+    }, { threshold: 0.4 }).observe(st);
+  });
+
+  // Phone action bar: appears after the first screen, hides while the menu is open
+  var bar = document.querySelector('.mobile-cta');
+  if (bar) {
+    var updateBar = function () {
+      var menuOpen = panel && panel.classList.contains('open');
+      var nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 40;
+      bar.classList.toggle('show', window.scrollY > 320 && !menuOpen && !nearBottom);
+    };
+    updateBar();
+    window.addEventListener('scroll', updateBar, { passive: true });
+    if (toggle) toggle.addEventListener('click', updateBar);
   }
 
   // Contact form: check the fields, then send them to /api/contact

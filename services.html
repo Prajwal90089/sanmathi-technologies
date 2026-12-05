@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
 
@@ -84,14 +85,14 @@
           <span class="spot-label">Featured &middot; DevOps</span>
           <h3>CI/CD, infrastructure as code and monitoring.</h3>
           <p>Automated pipelines from commit to production, so releases become routine and low-risk.</p>
-          <div class="flow" aria-hidden="true"><span>Commit</span><i></i><span>Build</span><i></i><span>Test</span><i></i><span>Deploy</span><i></i><span class="on">Monitor</span></div>
+          <ol class="stepper" aria-label="DevOps stages"><li><span class="dot"></span><span class="lbl">Commit</span></li><li><span class="dot"></span><span class="lbl">Build</span></li><li><span class="dot"></span><span class="lbl">Test</span></li><li><span class="dot"></span><span class="lbl">Deploy</span></li><li><span class="dot"></span><span class="lbl">Monitor</span></li></ol>
           <span class="spot-link">Explore DevOps &rarr;</span>
         </a>
         <a class="spot-card dark" href="service-data-engineering.html">
           <span class="spot-label">Featured &middot; Data Engineering</span>
           <h3>Business-ready and AI training datasets.</h3>
           <p>Pipelines we design to collect, clean and shape your data into datasets for reporting and for training AI models.</p>
-          <div class="flow" aria-hidden="true"><span>Collect</span><i></i><span>Clean</span><i></i><span>Transform</span><i></i><span>Label</span><i></i><span class="on">Deliver</span></div>
+          <ol class="stepper" aria-label="Data pipeline stages"><li><span class="dot"></span><span class="lbl">Collect</span></li><li><span class="dot"></span><span class="lbl">Clean</span></li><li><span class="dot"></span><span class="lbl">Transform</span></li><li><span class="dot"></span><span class="lbl">Label</span></li><li><span class="dot"></span><span class="lbl">Deliver</span></li></ol>
           <span class="spot-link">Explore Data Engineering &rarr;</span>
         </a>
       </div>
@@ -246,6 +247,10 @@
   </div>
 </footer>
 
+<div class="mobile-cta" aria-label="Quick actions">
+  <a href="tel:+916366522729" class="mc-call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a>
+  <a href="contact.html" class="mc-quote">Get a Quote <span aria-hidden="true">&rarr;</span></a>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
