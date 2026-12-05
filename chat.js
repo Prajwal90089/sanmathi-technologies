@@ -69,18 +69,31 @@
 
   function firstName(n) { return (n || '').trim().split(/\s+/)[0] || 'there'; }
 
+  var FACE = '<svg class="chinnu-face" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M8 66c2-13 11-20 24-20s22 7 24 20z" fill="#1677f2"/>' +
+    '<path d="M26 46l6 8 6-8z" fill="#fff"/>' +
+    '<rect x="28" y="38" width="8" height="9" rx="3" fill="#e2a57c"/>' +
+    '<circle cx="19.5" cy="30" r="3.2" fill="#e8b08a"/><circle cx="44.5" cy="30" r="3.2" fill="#e8b08a"/>' +
+    '<ellipse cx="32" cy="28.5" rx="12.5" ry="14.5" fill="#f3c6a1"/>' +
+    '<path d="M19 27c-2-11 5-17 13-17s16 5 13.5 17c-1.5-5-5-8.5-10.5-8.5-4.5 0-6.5 2.5-11 2.5-2.5 0-4 2.3-5 6z" fill="#1d2230"/>' +
+    '<g fill="rgba(255,255,255,.35)" stroke="#0c2343" stroke-width="2"><circle cx="26.5" cy="30" r="4.6"/><circle cx="37.5" cy="30" r="4.6"/></g>' +
+    '<path d="M31 29.5q1-1 2 0M21.9 29l-2.4-1M42.1 29l2.4-1" stroke="#0c2343" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="26.5" cy="30.3" r="1.3" fill="#12151c"/><circle cx="37.5" cy="30.3" r="1.3" fill="#12151c"/>' +
+    '<path d="M27.5 37.2q4.5 3.6 9 0" stroke="#9a5434" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+  '</svg>';
+
   // ---------- Build the widget ----------
   var root = document.createElement('div');
   root.className = 'chinnu';
   root.innerHTML =
     '<button class="chinnu-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chinnu-panel">' +
-      '<span class="cl-avatar"><img src="assets/logo-mark.png" alt=""><i class="cl-online"></i></span>' +
+      '<span class="cl-avatar">' + FACE + '<i class="cl-online"></i></span>' +
       '<span class="cl-text">Ask Chinnu</span>' +
       '<span class="cl-close" aria-hidden="true"></span>' +
     '</button>' +
     '<section class="chinnu-panel" id="chinnu-panel" role="dialog" aria-modal="false" aria-label="Chat with Chinnu" hidden>' +
       '<header class="cp-head">' +
-        '<span class="cp-avatar"><img src="assets/logo-mark.png" alt=""></span>' +
+        '<span class="cp-avatar">' + FACE + '</span>' +
         '<div class="cp-title"><b>Chinnu</b><small><i></i>Online &middot; Sanmathi assistant</small></div>' +
         '<button type="button" class="cp-restart" title="Start over" aria-label="Start over"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>' +
         '<button type="button" class="cp-x" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
